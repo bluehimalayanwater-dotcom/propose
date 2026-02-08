@@ -3,118 +3,206 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Special Message For You</title>
+    <title>For My Forever | 25|6|25 </title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@200;400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
-            overflow-x: hidden;
+            background: linear-gradient(135deg, #2d0a0a 0%, #4a0e0e 50%, #1a0505 100%);
+            color: #fdf2f2;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            height: 100vh;
         }
+        .cursive { font-family: 'Great Vibes', cursive; }
         .serif { font-family: 'Playfair Display', serif; }
-        .glass {
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+
+        /* Floating Rose Petals */
+        .petal {
+            position: absolute;
+            background: #ff4d6d;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.7;
+            pointer-events: none;
+            z-index: 1;
+            filter: blur(1px);
         }
-        .fade-in { animation: fadeIn 1.5s ease-out forwards; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+
+        .glass-luxury {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 183, 197, 0.2);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+        }
+
+        .rose-gradient-text {
+            background: linear-gradient(to right, #ff9a9e, #fad0c4, #ffecd2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Cursor */
+        #cursor {
+            width: 30px; height: 30px;
+            border: 2px solid #ffb7c5;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease-out;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-center p-4">
+<body class="flex items-center justify-center">
 
-    <div id="intro-section" class="max-w-2xl w-full glass p-10 rounded-3xl text-center shadow-2xl fade-in">
-        <h2 class="text-pink-600 font-semibold tracking-widest uppercase text-sm mb-4">Happy Propose Day</h2>
-        <h1 class="serif text-5xl md:text-6xl text-gray-800 mb-6">I have something <br>to ask you Smritu ❤️...</h1>
-        <p class="text-gray-600 mb-8 text-lg">But first, let's take a quick look back at us.</p>
-        <button onclick="showStory()" class="bg-pink-500 hover:bg-pink-600 text-white px-8 py-3 rounded-full transition-all shadow-lg hover:shadow-pink-200">
-            Open our story
-        </button>
-    </div>
+    <div id="cursor"></div>
+    <div id="petal-container"></div>
 
-    <div id="story-section" class="hidden max-w-2xl w-full text-center fade-in">
-        <div class="glass p-8 rounded-3xl mb-6 shadow-xl">
-            <h3 class="serif text-3xl mb-4 text-gray-800">Every moment with you...</h3>
-            <p class="text-gray-700 leading-relaxed italic">"From the first time we spoke to the laughs we've shared, every second has been a favorite memory of mine. You've made my world a whole lot brighter."</p>
-        </div>
-        <button onclick="showProposal()" class="bg-white text-pink-500 font-semibold px-8 py-3 rounded-full border-2 border-pink-500 transition-all hover:bg-pink-50">
-            Next →
-        </button>
-    </div>
-
-    <div id="proposal-section" class="hidden relative max-w-xl w-full glass p-12 rounded-[2rem] text-center shadow-2xl fade-in">
-        <h1 class="serif text-4xl md:text-5xl text-gray-800 mb-10 leading-tight">Will you make me the luckiest person and stay by my side <span class="text-pink-500">forever?</span></h1>
+    <main id="main-scene" class="relative z-10 w-full max-w-4xl px-6">
         
-        <div class="flex flex-col md:flex-row items-center justify-center gap-6 mt-8">
-            <button onclick="celebrate()" class="w-32 bg-pink-500 text-white font-bold py-4 rounded-2xl shadow-lg hover:scale-110 active:scale-95 transition-all">
-                YES!
-            </button>
-            
-            <button id="no-btn" onmouseover="moveNoButton()" class="w-32 bg-gray-200 text-gray-600 font-medium py-4 rounded-2xl transition-all duration-200">
-                No
+        <div id="step-1" class="text-center">
+            <h3 class="serif italic text-rose-200 tracking-widest mb-4 opacity-0" id="date-label">JUNE 25, 2025</h3>
+            <h1 class="cursive text-7xl md:text-9xl rose-gradient-text mb-8 opacity-0" id="hero-text">The day I saw you...</h1>
+            <p class="text-gray-400 font-light tracking-[0.5em] uppercase text-xs mb-12 opacity-0" id="hero-sub">Mera Systumm kafi Change Hogya</p>
+            <button onclick="revealLetter()" class="group relative px-12 py-5 bg-transparent border border-rose-300/30 rounded-full overflow-hidden transition-all hover:border-rose-300">
+                <span class="relative z-10 text-rose-100 tracking-widest font-bold">REVEAL MY HEART</span>
+                <div class="absolute inset-0 bg-rose-900/30 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
             </button>
         </div>
-    </div>
 
-    <div id="success-section" class="hidden text-center fade-in">
-        <h1 class="serif text-6xl text-pink-600 mb-4">❤️ Yay! ❤️</h1>
-        <p class="text-2xl text-gray-700">You've made my day! I love you!</p>
-        <div class="mt-8 text-pink-400 animate-bounce">
-            <svg class="w-20 h-20 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"></path></svg>
+        <div id="step-2" class="hidden glass-luxury p-12 md:p-20 rounded-[4rem] text-center relative">
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 bg-[#4a0e0e] border border-rose-300/30 rounded-full flex items-center justify-center text-3xl shadow-2xl">🌹</div>
+            <h2 class="serif text-4xl mb-8">Meri Golu Molu,</h2>
+            <p class="text-lg leading-relaxed text-rose-100/80 mb-10 font-light italic">
+                "They say you only know you've found 'the one' when time seems to stand still. Since that day in June, I haven't just been living... I've been waiting for this exact second to tell you how much you mean to me."
+            </p>
+            <button onclick="finalQuestion()" class="bg-rose-600 hover:bg-rose-500 text-white px-10 py-4 rounded-full font-bold shadow-[0_0_40px_rgba(225,29,72,0.4)] transition-all">
+                I have a question...
+            </button>
         </div>
-    </div>
+
+        <div id="step-3" class="hidden text-center">
+            <h1 class="cursive text-6xl md:text-8xl mb-16 rose-gradient-text">Will you be mine forever?</h1>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-12" id="action-area">
+                <button id="yes-btn" onclick="celebrate()" class="order-1 md:order-none px-16 py-6 bg-rose-600 text-white rounded-2xl font-bold text-2xl shadow-2xl hover:scale-110 active:scale-95 transition-all">
+                    YES ❤️
+                </button>
+                
+                <button id="no-btn" onmouseover="shrinkNo()" class="order-2 md:order-none px-10 py-4 text-rose-300/40 border border-rose-300/10 rounded-xl font-light hover:bg-black/20">
+                    No
+                </button>
+            </div>
+        </div>
+
+        <div id="step-4" class="hidden text-center">
+            <h1 class="serif text-8xl md:text-9xl text-white mb-6">Always.</h1>
+            <p class="cursive text-4xl text-rose-300">You & Me, Together forerver.</p>
+            <div class="mt-16 flex justify-center gap-4">
+                <div class="w-2 h-2 bg-rose-400 rounded-full animate-ping"></div>
+                <div class="w-2 h-2 bg-rose-400 rounded-full animate-ping [animation-delay:0.2s]"></div>
+                <div class="w-2 h-2 bg-rose-400 rounded-full animate-ping [animation-delay:0.4s]"></div>
+            </div>
+        </div>
+
+    </main>
 
     <script>
-        function showStory() {
-            document.getElementById('intro-section').classList.add('hidden');
-            document.getElementById('story-section').classList.remove('hidden');
+        // 1. PETAL SYSTEM
+        function createPetals() {
+            const container = document.getElementById('petal-container');
+            for (let i = 0; i < 30; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                const size = Math.random() * 15 + 10 + 'px';
+                petal.style.width = size;
+                petal.style.height = size;
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animation = `fall ${Math.random() * 5 + 5}s linear infinite`;
+                petal.style.delay = Math.random() * 5 + 's';
+                container.appendChild(petal);
+                
+                gsap.to(petal, {
+                    y: '110vh',
+                    x: `+=${Math.random() * 200 - 100}`,
+                    rotation: 360,
+                    duration: Math.random() * 5 + 5,
+                    repeat: -1,
+                    ease: "none",
+                    delay: Math.random() * 5
+                });
+            }
+        }
+        createPetals();
+
+        // 2. CURSOR FOLLOW
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { x: e.clientX - 15, y: e.clientY - 15, duration: 0.3 });
+        });
+
+        // 3. INTRO ANIMATION
+        window.onload = () => {
+            gsap.to("#date-label", { opacity: 1, y: 0, duration: 1, delay: 0.5 });
+            gsap.to("#hero-text", { opacity: 1, y: 0, duration: 1.5, delay: 0.8 });
+            gsap.to("#hero-sub", { opacity: 1, y: 0, duration: 1, delay: 1.2 });
+        };
+
+        // 4. NAVIGATION
+        function revealLetter() {
+            gsap.to("#step-1", { opacity: 0, y: -50, duration: 0.8, onComplete: () => {
+                document.getElementById('step-1').classList.add('hidden');
+                document.getElementById('step-2').classList.remove('hidden');
+                gsap.from("#step-2", { opacity: 0, scale: 0.9, duration: 1 });
+            }});
         }
 
-        function showProposal() {
-            document.getElementById('story-section').classList.add('hidden');
-            document.getElementById('proposal-section').classList.remove('hidden');
+        function finalQuestion() {
+            gsap.to("#step-2", { opacity: 0, duration: 0.8, onComplete: () => {
+                document.getElementById('step-2').classList.add('hidden');
+                document.getElementById('step-3').classList.remove('hidden');
+                gsap.from("#step-3", { opacity: 0, y: 50, duration: 1 });
+            }});
         }
 
-        function moveNoButton() {
-            const btn = document.getElementById('no-btn');
-            // Move within a safe range of the screen
-            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
-            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
-            
-            btn.style.position = 'fixed';
-            btn.style.left = x + 'px';
-            btn.style.top = y + 'px';
+        // 5. INTERACTIVE BUTTONS
+        let noScale = 1;
+        let yesScale = 1;
+        function shrinkNo() {
+            noScale -= 0.15;
+            yesScale += 0.2;
+            if (noScale < 0.2) {
+                document.getElementById('no-btn').style.display = 'none';
+            }
+            gsap.to("#no-btn", { scale: noScale, opacity: noScale, duration: 0.3 });
+            gsap.to("#yes-btn", { scale: yesScale, duration: 0.3 });
         }
 
+        // 6. GRAND CELEBRATION
         function celebrate() {
-            document.getElementById('proposal-section').classList.add('hidden');
-            document.getElementById('success-section').classList.remove('hidden');
-            
-            // Trigger Confetti
-            var duration = 5 * 1000;
-            var animationEnd = Date.now() + duration;
-            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+            gsap.to("#step-3", { opacity: 0, duration: 0.5, onComplete: () => {
+                document.getElementById('step-3').classList.add('hidden');
+                document.getElementById('step-4').classList.remove('hidden');
+                gsap.from("#step-4", { opacity: 0, scale: 0.5, duration: 1 });
+            }});
+
+            const duration = 15 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
 
             function randomInRange(min, max) {
               return Math.random() * (max - min) + min;
             }
 
-            var interval = setInterval(function() {
-              var timeLeft = animationEnd - Date.now();
+            const interval = setInterval(function() {
+              const timeLeft = animationEnd - Date.now();
+              if (timeLeft <= 0) return clearInterval(interval);
 
-              if (timeLeft <= 0) {
-                return clearInterval(interval);
-              }
-
-              var particleCount = 50 * (timeLeft / duration);
-              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
-              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+              const particleCount = 50 * (timeLeft / duration);
+              confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 }, colors: ['#ff0000', '#ffccd5'] });
+              confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 }, colors: ['#ff0000', '#ffccd5'] });
             }, 250);
         }
     </script>
