@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message For You</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+            overflow-x: hidden;
+        }
+        .serif { font-family: 'Playfair Display', serif; }
+        .glass {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .fade-in { animation: fadeIn 1.5s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+
+    <div id="intro-section" class="max-w-2xl w-full glass p-10 rounded-3xl text-center shadow-2xl fade-in">
+        <h2 class="text-pink-600 font-semibold tracking-widest uppercase text-sm mb-4">Happy Propose Day</h2>
+        <h1 class="serif text-5xl md:text-6xl text-gray-800 mb-6">I have something <br>to ask you Smritu ❤️...</h1>
+        <p class="text-gray-600 mb-8 text-lg">But first, let's take a quick look back at us.</p>
+        <button onclick="showStory()" class="bg-pink-500 hover:bg-pink-600 text-white px-8 py-3 rounded-full transition-all shadow-lg hover:shadow-pink-200">
+            Open our story
+        </button>
+    </div>
+
+    <div id="story-section" class="hidden max-w-2xl w-full text-center fade-in">
+        <div class="glass p-8 rounded-3xl mb-6 shadow-xl">
+            <h3 class="serif text-3xl mb-4 text-gray-800">Every moment with you...</h3>
+            <p class="text-gray-700 leading-relaxed italic">"From the first time we spoke to the laughs we've shared, every second has been a favorite memory of mine. You've made my world a whole lot brighter."</p>
+        </div>
+        <button onclick="showProposal()" class="bg-white text-pink-500 font-semibold px-8 py-3 rounded-full border-2 border-pink-500 transition-all hover:bg-pink-50">
+            Next →
+        </button>
+    </div>
+
+    <div id="proposal-section" class="hidden relative max-w-xl w-full glass p-12 rounded-[2rem] text-center shadow-2xl fade-in">
+        <h1 class="serif text-4xl md:text-5xl text-gray-800 mb-10 leading-tight">Will you make me the luckiest person and stay by my side <span class="text-pink-500">forever?</span></h1>
+        
+        <div class="flex flex-col md:flex-row items-center justify-center gap-6 mt-8">
+            <button onclick="celebrate()" class="w-32 bg-pink-500 text-white font-bold py-4 rounded-2xl shadow-lg hover:scale-110 active:scale-95 transition-all">
+                YES!
+            </button>
+            
+            <button id="no-btn" onmouseover="moveNoButton()" class="w-32 bg-gray-200 text-gray-600 font-medium py-4 rounded-2xl transition-all duration-200">
+                No
+            </button>
+        </div>
+    </div>
+
+    <div id="success-section" class="hidden text-center fade-in">
+        <h1 class="serif text-6xl text-pink-600 mb-4">❤️ Yay! ❤️</h1>
+        <p class="text-2xl text-gray-700">You've made my day! I love you!</p>
+        <div class="mt-8 text-pink-400 animate-bounce">
+            <svg class="w-20 h-20 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"></path></svg>
+        </div>
+    </div>
+
+    <script>
+        function showStory() {
+            document.getElementById('intro-section').classList.add('hidden');
+            document.getElementById('story-section').classList.remove('hidden');
+        }
+
+        function showProposal() {
+            document.getElementById('story-section').classList.add('hidden');
+            document.getElementById('proposal-section').classList.remove('hidden');
+        }
+
+        function moveNoButton() {
+            const btn = document.getElementById('no-btn');
+            // Move within a safe range of the screen
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('proposal-section').classList.add('hidden');
+            document.getElementById('success-section').classList.remove('hidden');
+            
+            // Trigger Confetti
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
